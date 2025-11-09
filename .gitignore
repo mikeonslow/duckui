@@ -1,0 +1,23 @@
+# DuckDB databases
+*.duckdb
+*.db
+databases/
+
+# Data files
+data/
+*.csv
+*.parquet
+*.json
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

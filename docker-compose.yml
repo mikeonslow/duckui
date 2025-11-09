@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  duck-ui:
+    image: ghcr.io/caioricciuti/duck-ui:latest
+    container_name: duckdb-ui
+    ports:
+      - "5522:5522"
+    volumes:
+      - ./data:/data
+      - ./databases:/databases
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+
+  # Alternative: Official DuckDB with UI extension
+  duckdb-official:
+    image: alpine:latest
+    container_name: duckdb-official
+    ports:
+      - "4213:4213"
+    volumes:
+      - ./data:/data
+      - ./databases:/databases
+    working_dir: /data
+    command: sh -c "apk add --no-cache wget unzip && wget https://github.com/duckdb/duckdb/releases/download/v1.2.1/duckdb_cli-linux-amd64.zip && unzip duckdb_cli-linux-amd64.zip && chmod +x duckdb && ./duckdb -ui -no-stdin"
+    restart: unless-stopped
+    profiles:
+      - official
